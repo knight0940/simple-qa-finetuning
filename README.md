@@ -1,6 +1,6 @@
 ---
 tasks:
-- text-generation
+- text2text-generation
 
 model-type:
 - t5
@@ -56,15 +56,32 @@ T5模型的详细介绍见：[Exploring the Limits of Transfer Learning with a U
 本模型主要用于给输入文档生成摘要内容。用户可以自行尝试各种输入文档。具体调用方式请参考代码示例。
 
 ### 如何使用
-在安装完成MaaS-lib之后即可使用text-generation的能力
+在安装完成Modelscope之后即可使用text2text-generation的能力
 
 
 #### 代码范例
 ```python
-from transformers import T5Tokenizer, T5ForConditionalGeneration
+from modelscope.models import Model
+from modelscope.pipelines import pipeline
+from modelscope.utils.constant import Tasks
 
-tokenizer = T5Tokenizer.from_pretrained("Langboat/mengzi-t5-base")
-model = T5ForConditionalGeneration.from_pretrained("Langboat/mengzi-t5-base")
+pipeline_ins = pipeline(task=Tasks.text2text_generation, model='langboat/mengzi-t5-base')
+result = pipeline_ins(input='中国的首都位于<extra_id_0>。')
+print (result)
+#{'text': '北京'}
+
+
+from modelscope.models.nlp import T5ForConditionalGeneration
+from modelscope.preprocessors import Text2TextGenerationPreprocessor
+model = T5ForConditionalGeneration.from_pretrained('langboat/mengzi-t5-base')
+preprocessor = Text2TextGenerationPreprocessor(model.model_dir)
+pipeline_ins = pipeline(
+    task=Tasks.text2text_generation,
+    model=model,
+    preprocessor=preprocessor)
+print(pipeline_ins('中国的首都位于<extra_id_0>。'))
+#{'text': '北京'}
+
 ```
 
 ### 模型局限性以及可能的偏差
