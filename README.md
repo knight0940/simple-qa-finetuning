@@ -51,7 +51,6 @@ datasets:
 
 T5模型的详细介绍见：[Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](https://arxiv.org/pdf/1910.10683.pdf)
 
-![model](./resources/model.png)
 
 ## 期望模型使用方式以及适用范围
 本模型主要用于给输入文档生成摘要内容。用户可以自行尝试各种输入文档。具体调用方式请参考代码示例。
