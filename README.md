@@ -34,6 +34,21 @@ datasets:
   train:
   - wikipedia_zh
   - baike
+
+widgets:
+- task: text2text-generation
+  inputs:
+    - type: text
+      name: input
+      title: 输入文字
+      validator:
+        max_words: 128
+  examples:
+      - name: 1
+        title: 示例1
+        inputs:
+          - name: text
+            data: 中国的首都位于<extra_id_0>。
 ---
 
 # 孟子中文T5预训练生成模型介绍
