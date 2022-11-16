@@ -42,12 +42,7 @@ widgets:
         title: 示例1
         inputs:
           - name: text
-            data: 中国的首都位于<extra_id_0>。
-    inferencespec:  
-      cpu: 2  
-      memory: 12000  
-      gpu: 0  
-      gpu_memory: 16000  
+            data: 中国的首都位于<extra_id_0>。 
 ---
 
 
