@@ -28,11 +28,8 @@ tags:
 - transformer
 - langboat
 - mengzi
+- 澜舟科技
 
-datasets:
-  train:
-  - wikipedia_zh
-  - baike
 
 widgets:  
   - task: text2text-generation  
@@ -42,7 +39,7 @@ widgets:
         title: 输入文字      
         validator:  
           max_words: 1024    
-  examples:
+    examples:
       - name: 1
         title: 示例1
         inputs:
