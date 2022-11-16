@@ -1,5 +1,5 @@
 ---
-licnese: Apache License 2.0
+license: Apache License 2.0
 
 tasks:
 - text2text-generation
@@ -20,32 +20,31 @@ metrics:
 - BLEU-4
 - Rouge-L
 
-
-language: 
-- ch
+language:
+- zh
 
 tags:
 - transformer
-- langboat
-- mengzi
 - 澜舟科技
+- Langboat
+- mengzi
 
-
-widgets:  
-  - task: text2text-generation  
-    inputs:  
-      - type: text  
-        name: input  
-        title: 输入文字      
-        validator:  
-          max_words: 1024    
-    examples:
+widgets:
+- task: text2text-generation
+  inputs:
+    - type: text
+      name: input
+      title: 输入文字
+      validator:
+        max_words: 128
+  examples:
       - name: 1
         title: 示例1
         inputs:
           - name: text
             data: 中国的首都位于<extra_id_0>。
 ---
+
 
 # 孟子中文T5预训练生成模型介绍
 尽管预训练语言模型在NLP的各个领域里得到了广泛的应用，但是其高昂的时间和算力成本依然是一个亟需解决的问题。这要求我们在一定的算力约束下，研发出各项指标更优的模型。 我们的目标不是追求更大的模型规模，而是轻量级但更强大，同时对部署和工业落地更友好的模型。 基于语言学信息融入和训练加速等方法，我们研发了Mengzi 系列模型。这个模型页面提供了孟子中文T5预训练生成模型，可以用于下游的生成场景。
