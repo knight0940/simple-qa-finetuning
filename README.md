@@ -1,4 +1,6 @@
 ---
+licnese: Apache License 2.0
+
 tasks:
 - text2text-generation
 
@@ -14,13 +16,10 @@ frameworks:
 backbone:
 - transformer
 
-containers:
-
 metrics:
 - BLEU-4
 - Rouge-L
 
-license: Apache License 2.0
 
 language: 
 - ch
