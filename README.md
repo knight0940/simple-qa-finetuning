@@ -35,14 +35,14 @@ datasets:
   - wikipedia_zh
   - baike
 
-widgets:
-- task: text2text-generation
-  inputs:
-    - type: text
-      name: input
-      title: 输入文字
-      validator:
-        max_words: 128
+widgets:  
+  - task: text2text-generation  
+    inputs:  
+      - type: text  
+        name: input  
+        title: 输入文字      
+        validator:  
+          max_words: 1024    
   examples:
       - name: 1
         title: 示例1
