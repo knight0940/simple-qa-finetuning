@@ -87,9 +87,9 @@ print (result)
 
 
 from modelscope.models.nlp import T5ForConditionalGeneration
-from modelscope.preprocessors import Text2TextGenerationPreprocessor
+from modelscope.preprocessors import TextGenerationTransformersPreprocessor
 model = T5ForConditionalGeneration.from_pretrained('langboat/mengzi-t5-base')
-preprocessor = Text2TextGenerationPreprocessor(model.model_dir)
+preprocessor = TextGenerationTransformersPreprocessor(model.model_dir)
 pipeline_ins = pipeline(
     task=Tasks.text2text_generation,
     model=model,
